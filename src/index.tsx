@@ -1,7 +1,12 @@
-import { createCliRenderer, TextAttributes } from "@opentui/core";
+import { BoxRenderable, createCliRenderer, TextAttributes } from "@opentui/core";
 import { createRoot } from "@opentui/react";
+import { useState } from "react";
+
+const renderer = await createCliRenderer();
+renderer.setBackgroundColor('#f8ebeb');
 
 function App() {
+  const [value, setValue] = useState("");
   return (
     <box alignItems="center" justifyContent="center" flexGrow={1}>
       <box justifyContent="center" alignItems="center" gap={1}>
@@ -10,10 +15,10 @@ function App() {
         <box width={40} borderStyle="rounded" padding={1}>
           <input placeholder="Type something..."></input>
         </box>
+        <text>you typed: {value}</text>
       </box>
     </box>
   );
 }
 
-const renderer = await createCliRenderer();
 createRoot(renderer).render(<App />);
