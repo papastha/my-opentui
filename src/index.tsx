@@ -4,10 +4,12 @@ import { useState } from "react";
 
 const renderer = await createCliRenderer();
 renderer.setBackgroundColor('#f8ebeb');
+const emoticons = [" :3", " 𐔌՞ ܸ.ˬ.ܸ՞𐦯", " ⚞^. .^⚟", " ⡞⠳⣄⣀⣠⠞⢷ ֹ۪", " ₊˚⊹ᰔ"]
 
 function App() {
   const [value, setValue] = useState("");
   const [todos, setTodos] = useState<string[]>([]);
+  const [ending, setEnding] = useState(" :3");
   const renderer = useRenderer();
 
   useKeyboard((key) => {
@@ -20,7 +22,7 @@ function App() {
     <box alignItems="center" justifyContent="center" flexGrow={1}>
       <box justifyContent="center" alignItems="center" gap={1}>
         <ascii-font color="#000" font="tiny" text="OpenTUI" />
-        <text fg="#000" attributes={TextAttributes.DIM}>:3ify your text 𑣲⋆</text>
+        <text fg="#000" attributes={TextAttributes.DIM}>cutify your text 𑣲⋆</text>
         <box width={40} borderStyle="rounded" padding={1}>
           <input placeholder="Type something..."
             value={value}
@@ -34,9 +36,27 @@ function App() {
             textColor="#000"
           />
         </box>
+        <text fg="#000">choose your ending:</text>
+
+        <box flexDirection="row" gap={1}>
+          {emoticons.map((emo) => (
+            <box 
+              key={emo} 
+              border
+              borderStyle="rounded"
+              borderColor={emo === ending ? "#d16b86" : "#999999"}
+              paddingLeft={1}
+              paddingRight={1}
+              onMouseDown={() => setEnding(emo)}
+            >
+              <text fg="#000">{emo}</text>
+            </box>
+          ))}
+        </box>
+        <text fg="#000">selected: {ending}</text>
         <box width={40}>
           {todos.map((todo, i) => (
-            <text key={i} fg="#000">ꪆৎ {todo} :3</text>
+            <text key={i} fg="#000">ꪆৎ {todo}{ending}</text>
           ))}
         </box>
       </box>
